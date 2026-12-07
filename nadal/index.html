@@ -120,6 +120,12 @@ h2 em{font-weight:400;color:var(--grana)}
 .cita::before{left:-40px;top:-30px}
 .cita::after{right:-30px;bottom:-60px}
 .cita{padding:44px 0}
+.tastet{padding:44px 0 8px;text-align:center}
+.tastet .etiqueta{justify-content:center}
+.tastet h2{margin-bottom:18px}
+.tastet .video{position:relative;aspect-ratio:16/9;max-width:860px;margin:0 auto;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(13,42,34,.35);border:5px solid var(--nit)}
+.tastet .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tastet .peu{margin:14px auto 0;color:var(--tinta2);font-size:.95rem;max-width:40em}
 .cita blockquote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.35rem,3.2vw,2.2rem);line-height:1.3;max-width:24em;margin:0 auto 22px;position:relative}
 .cita blockquote b{font-style:normal;font-weight:800;color:var(--or2)}
 .cita cite{font-style:normal;font-family:var(--maq);font-size:.85rem;letter-spacing:.1em;color:#f2c6cc}
@@ -292,7 +298,7 @@ footer p{margin:6px 0}
       <p class="sub">Un espectacle musical per <strong>cantar nadales tots junts</strong>. La Rosa i l'Eli fan de dues inspectores de tradicions que expliquen, amb molt d'humor, com funciona el Nadal… i, entre capítol i capítol, <strong>canta tota la sala</strong>.</p>
       <div class="botons">
         <a class="btn btn-or" href="#contacte">Programeu l'espectacle ✦</a>
-        <a class="btn btn-linia" href="#espectacle">Què és?</a>
+        <a class="btn btn-linia" href="#video">Mireu el vídeo ▶</a>
       </div>
       <div class="dades">
         <div><b>45 min</b>d'espectacle</div>
@@ -320,6 +326,16 @@ footer p{margin:6px 0}
     </div>
   </div>
 </header>
+
+<!-- ============ VÍDEO (ganxo) ============ -->
+<section class="sec tastet" id="video">
+  <div class="wrap revela">
+    <p class="etiqueta">Un tastet</p>
+    <h2>Així s'encén <em>el nostre Nadal</em></h2>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/RwK7o7uyD2Q?rel=0" title="Llums de Nadal — Duo Suay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="peu">«Llums de Nadal», la cançó amb què s'acaba l'espectacle, quan tota la sala fa el compte enrere i s'encén l'arbre.</p>
+  </div>
+</section>
 
 <!-- ============ L'ESPECTACLE ============ -->
 <section class="sec" id="espectacle">
@@ -362,7 +378,7 @@ footer p{margin:6px 0}
         <div class="num">2</div><div class="k">Capítol segon</div>
         <h3>Un tronc amb manta</h3>
         <p>Alimentació, manteniment i ús correcte del bastó. Un cas digestiu únic al món: menja mandarines i caga torrons. Tota la sala a picar el tió!</p>
-        <div class="nadala">♪ Caga tió · Cançó del Tió</div>
+        <div class="nadala">♪ Caga tió · Tió de Nadal</div>
       </article>
       <article class="cap-card revela">
         <div class="num">3</div><div class="k">Capítol tercer</div>
@@ -401,7 +417,7 @@ footer p{margin:6px 0}
         <div class="nadala">♪ És un desig · Llums de Nadal</div>
       </article>
     </div>
-    <p class="nota-temari revela">S'obre amb «Ara és Nadal» sonant a la ràdio de l'oficina i es tanca amb «Llums de Nadal». Nadales populars, cançons pròpies i «És un desig», de Josep Thió, amb base enregistrada i veus en directe. No cal saber cantar: només ganes de passar-ho bé.</p>
+    <p class="nota-temari revela">S'obre amb «Ara és Nadal», del grup Lexus, sonant a la ràdio de l'oficina, i es tanca amb «Llums de Nadal». Nadales populars, dues cançons pròpies («Tió de Nadal» i «Llums de Nadal») i «És un desig», de Josep Thió, amb base enregistrada i veus en directe. No cal saber cantar: només ganes de passar-ho bé.</p>
   </div>
 </section>
 
@@ -748,6 +764,8 @@ document.getElementById('form').addEventListener('submit', function(e){
       boto.classList.add('sona'); boto.setAttribute('aria-label','Atura la música');
     }).catch(function(){});
   }
+  // Si es posa en marxa el vídeo (el focus passa a l'iframe), la capsa de música calla
+  window.addEventListener('blur', function(){ setTimeout(function(){ var a = document.activeElement; if (a && a.tagName === 'IFRAME' && actiu()) atura(); }, 0); });
   function actiu(){ return sona && ctx && ctx.state === 'running'; }
   function atura(){
     sona = false; boto.classList.remove('sona'); boto.setAttribute('aria-label','Activa la música');
