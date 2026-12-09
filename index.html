@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Duo Suay · Música per a moments que perduren</title>
-<meta name="description" content="La Rosa i l'Eli, duet vocal de Tarragona. Música en directe per a bodes, esdeveniments i espectacles musicals propis.">
+<title>Duo Suay · Espectacles musicals amb dues veus</title>
+<meta name="description" content="La Rosa i l'Eli, duet vocal de Tarragona. Espectacles musicals amb cançons pròpies —El Nadal [manual d'ús] i La Taverna de la Lola— i música en directe per a bodes i celebracions.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1e1814">
-<meta property="og:title" content="Duo Suay · Música per a moments que perduren">
-<meta property="og:description" content="Dues veus, una mateixa essència. Bodes, esdeveniments i espectacles musicals.">
+<meta property="og:title" content="Duo Suay · Espectacles musicals amb dues veus">
+<meta property="og:description" content="El Nadal [manual d'ús] i La Taverna de la Lola: espectacles musicals amb cançons pròpies. També bodes i celebracions.">
 <meta property="og:url" content="https://duosuay.com/">
 <meta property="og:image" content="https://duosuay.com/img/foto-1.jpg">
 <link rel="canonical" href="https://duosuay.com/">
@@ -114,6 +114,36 @@ h2 em{font-style:italic;color:var(--ocre3)}
 .e-mantell .btn,.e-celler .btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .e-mantell .btn:hover,.e-celler .btn:hover{box-shadow:inset 0 0 0 1.5px #fff}
 
+/* Portada: espectacles destacats */
+.hero .destacats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .destacats a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.9rem;font-weight:500;color:#efe5d8;padding:8px 14px;border-radius:999px;border:1px solid rgba(207,159,88,.45);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
+.hero .destacats a:hover{background:rgba(207,159,88,.15);border-color:var(--ocre)}
+.hero .destacats b{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ocre2)}
+
+/* Espectacles grans (Nadal i Taverna) */
+.grans{display:grid;gap:18px;margin-top:26px}
+.gran{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:center;padding:24px}
+.gran:hover{transform:none}
+.gran.inv{grid-template-columns:1.15fr 1fr}
+.gran.inv .text{order:2}
+.gran h3{font-size:clamp(2rem,3.4vw,2.6rem)}
+.gran .text p{font-size:1rem}
+.gran .xips{margin:4px 0 16px}
+.gran .accions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gran .mitja{position:relative;margin:0}
+.gran .mitja .yt,.gran .mitja img{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#000}
+.gran .mitja img{object-fit:cover}
+.gran .mitja iframe{width:100%;height:100%;border:0;display:block}
+.gran figcaption{font-size:.84rem;color:rgba(255,255,255,.7);margin-top:8px}
+.gran figcaption b{color:#fff;font-weight:600}
+.btn-clar{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn-clar:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.e-taverna .btn.btn-clar,.e-nadal .btn.btn-clar{background:transparent;color:#fff}
+.altres-tit{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:#efe5d8;margin:34px 0 0}
+.altres-tit+.lead{font-size:.95rem}
+.cartes.petites{margin-top:14px}
+.cartes.petites .esp h3{font-size:1.5rem}
+
 /* Bodes */
 .bodes-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .passos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
@@ -202,6 +232,8 @@ footer p{margin:4px 0}
   .hero .hero-grid{padding-top:30px;padding-bottom:44px}
   .foto{width:min(230px,62vw)}
   .cartes{grid-template-columns:1fr}
+  .gran,.gran.inv{grid-template-columns:1fr;gap:16px;padding:20px 18px}
+  .gran.inv .text{order:0}
   .moments{grid-template-columns:1fr 1fr}
   .galeria{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
   .galeria img{border-radius:10px}
@@ -237,10 +269,10 @@ footer p{margin:4px 0}
   <div class="wrap">
     <a class="marca" href="#">Duo Suay</a>
     <ul>
-      <li><a href="#nosaltres">Nosaltres</a></li>
       <li><a href="#espectacles">Espectacles</a></li>
-      <li><a href="#bodes">Bodes</a></li>
-      <li><a href="#esdeveniments">Esdeveniments</a></li>
+      <li><a href="#videoclip">Videoclip</a></li>
+      <li><a href="#nosaltres">Nosaltres</a></li>
+      <li><a href="#bodes">Bodes i celebracions</a></li>
       <li><a href="#contacte">Contacte</a></li>
     </ul>
   </div>
@@ -260,11 +292,15 @@ footer p{margin:4px 0}
   <div class="wrap hero-grid">
     <div>
       <img class="logo" src="img/logo.png" alt="Duo Suay" width="640" height="330">
-      <h1>Música per a moments que perduren</h1>
-      <p class="sub">Som la <strong>Rosa</strong> i l'<strong>Eli</strong>, un duet vocal de Tarragona. Posem veu a <strong>bodes</strong>, <strong>celebracions</strong> i <strong>espectacles musicals</strong> fets a mida.</p>
+      <h1>Espectacles musicals amb dues veus</h1>
+      <p class="sub">Som la <strong>Rosa</strong> i l'<strong>Eli</strong>, un duet vocal de Tarragona. Portem als escenaris <strong>espectacles musicals propis</strong>, amb cançons i històries per a tots els públics. I continuem posant veu a bodes i celebracions.</p>
       <div class="botons">
-        <a class="btn btn-ocre" href="#contacte">Demaneu disponibilitat</a>
-        <a class="btn btn-linia" href="#escolteu">Escolteu-nos ♪</a>
+        <a class="btn btn-ocre" href="#espectacles">Descobriu els espectacles</a>
+        <a class="btn btn-linia" href="#videoclip">Mireu el videoclip ▶</a>
+      </div>
+      <div class="destacats">
+        <a href="nadal/"><span aria-hidden="true">✦</span><b>El Nadal [manual d'ús]</b><span aria-hidden="true">→</span></a>
+        <a href="taverna/"><span aria-hidden="true">⚓</span><b>La Taverna de la Lola</b><span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="foto">
@@ -274,59 +310,48 @@ footer p{margin:4px 0}
   </div>
 </header>
 
-<!-- ============ NOSALTRES ============ -->
-<section class="sec nosaltres" id="nosaltres">
-  <div class="wrap nosaltres-grid">
-    <div class="revela">
-      <p class="etiqueta">Nosaltres</p>
-      <h2>Dues veus, <em>una mateixa essència</em></h2>
-      <p class="cita">Som la Rosa i l'Eli, un duet vocal de Tarragona que neix de la complicitat de tota una vida cantant juntes.</p>
-      <p>Dues veus que s'escolten i busquen l'equilibri, la calidesa i la naturalitat en cada interpretació.</p>
-      <p>Ens especialitzem en <strong>música moderna</strong> per acompanyar els vostres moments més especials.</p>
-      <p class="so"><span aria-hidden="true">🔊</span><span>Disposem d'<strong>equip de so propi</strong> per a formats petits, perquè no us hàgiu de preocupar de res, només de gaudir de la música.</span></p>
-    </div>
-    <div class="tres revela">
-      <a href="taverna/"><span class="ic" aria-hidden="true">⚓</span><span><b>La Taverna de la Lola</b><span>Havaneres, boleros i rumbes amb històries de mar</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="#bodes"><span class="ic" aria-hidden="true">💍</span><span><b>Bodes</b><span>Cerimònies amb la banda sonora que somieu</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="#esdeveniments"><span class="ic" aria-hidden="true">🥂</span><span><b>Esdeveniments</b><span>Celebracions familiars, empreses i homenatges</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="#espectacles"><span class="ic" aria-hidden="true">🎭</span><span><b>Altres espectacles</b><span>El Nadal [manual d'ús] i més històries cantades</span></span><span class="fl" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <div class="wrap galeria">
-    <img class="revela" src="img/foto-1.jpg" alt="La Rosa i l'Eli davant d'un mur de pedra" width="1094" height="1400" loading="lazy">
-    <img class="revela" src="img/foto-2.jpg" alt="La Rosa i l'Eli en un camí entre arbres" width="936" height="1400" loading="lazy">
-    <img class="revela" src="img/foto-3.jpg" alt="La Rosa i l'Eli al costat d'una font amb un cap de lleó" width="742" height="900" loading="lazy">
-    <img class="revela" src="img/foto-4.jpg" alt="La Rosa i l'Eli davant d'una porta de fusta" width="1400" height="1400" loading="lazy">
-  </div>
-</section>
-
 <!-- ============ ESPECTACLES ============ -->
 <section class="sec espectacles" id="espectacles">
   <div class="wrap">
     <div class="revela">
       <p class="etiqueta">Espectacles</p>
       <h2>Històries que <em>es canten</em></h2>
-      <p class="lead">Espectacles de petit format per a ajuntaments, biblioteques, fires, cellers i entitats. Dues veus en directe sobre bases instrumentals enregistrades i cançons fetes a mida.</p>
+      <p class="lead">Espectacles musicals de petit format per a ajuntaments, teatres, biblioteques, fires, cellers i entitats. Dues veus en directe, cançons pròpies i molta complicitat amb el públic.</p>
     </div>
-    <p class="llisca">Llisqueu per veure'ls tots →</p>
-    <div class="cartes">
-      <article class="esp e-nadal revela">
-        <span class="estat">Temporada de Nadal</span>
+    <div class="grans">
+      <article class="esp e-nadal gran revela">
+        <div class="text">
+          <span class="estat">Temporada de Nadal</span>
+          <p class="gen">Espectacle musical dramatitzat</p>
+          <h3>El Nadal [manual d'ús]</h3>
+          <p>Vuit nadales per cantar tots junts i unes intervencions parlades plenes d'humor. El Nadal el fem entre tots, i és apte per a tots els públics.</p>
+          <div class="xips"><span>45 minuts</span><span>8 nadales</span><span>Tots els públics</span></div>
+          <div class="accions"><a class="btn" href="nadal/">Descobriu l'espectacle →</a></div>
+        </div>
+        <figure class="mitja" id="videoclip">
+          <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/RwK7o7uyD2Q?rel=0" title="Llums de Nadal — Duo Suay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption><b>Nou videoclip: «Llums de Nadal»</b> · la cançó pròpia amb què s'acaba l'espectacle.</figcaption>
+        </figure>
         <div class="marca" aria-hidden="true">✦</div>
-        <p class="gen">Espectacle musical dramatitzat</p>
-        <h3>El Nadal [manual d'ús]</h3>
-        <p>Vuit nadales per cantar tots junts i unes intervencions parlades plenes d'humor. El Nadal el fem entre tots, i és apte per a tots els públics.</p>
-        <div class="xips"><span>45 minuts</span><span>8 nadales</span><span>Tots els públics</span></div>
-        <a class="btn" href="nadal/">Descobriu l'espectacle →</a>
       </article>
-      <article class="esp e-taverna revela">
+      <article class="esp e-taverna gran inv revela">
+        <div class="text">
+          <p class="gen">Concert · Havaneres, boleros, valsets i rumbes</p>
+          <h3>La Taverna de la Lola</h3>
+          <p>Una taverna marinera on la música, la paraula i la memòria es donen la mà a partir de les històries de la gent del mar. Càlid, proper i amb moltes cançons pròpies.</p>
+          <div class="xips"><span>60 minuts</span><span>Dues veus</span><span>Cançons pròpies</span></div>
+          <div class="accions"><a class="btn" href="taverna/">Descobriu l'espectacle →</a><a class="btn btn-clar" href="taverna/#cancons">Escolteu-ne les cançons ♪</a></div>
+        </div>
+        <figure class="mitja">
+          <a href="taverna/"><img src="taverna/img/compartir-taverna.jpg" alt="Cartell de La Taverna de la Lola" width="1200" height="675" loading="lazy"></a>
+        </figure>
         <div class="marca" aria-hidden="true">⚓</div>
-        <p class="gen">Concert · Havaneres, boleros, valsets i rumbes</p>
-        <h3>La Taverna de la Lola</h3>
-        <p>Una taverna marinera on la música, la paraula i la memòria es donen la mà a partir de les històries de la gent del mar. Càlid, proper i amb moltes cançons pròpies.</p>
-        <div class="xips"><span>60 minuts</span><span>Dues veus</span><span>Cançons pròpies</span></div>
-        <a class="btn" href="taverna/">Escolteu-ne les cançons ♪</a>
       </article>
+    </div>
+
+    <h3 class="altres-tit revela" id="altres">Altres espectacles</h3>
+    <p class="llisca">Llisqueu per veure'ls →</p>
+    <div class="cartes petites">
       <article class="esp e-mantell revela">
         <div class="marca" aria-hidden="true">📜</div>
         <p class="gen">Espectacle medieval · Trobairitz, pergamins i auques</p>
@@ -345,6 +370,32 @@ footer p{margin:4px 0}
         <a class="btn" href="#contacte" data-tria="Celler de vida">Demaneu-nos informació</a>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ NOSALTRES ============ -->
+<section class="sec nosaltres" id="nosaltres">
+  <div class="wrap nosaltres-grid">
+    <div class="revela">
+      <p class="etiqueta">Nosaltres</p>
+      <h2>Dues veus, <em>una mateixa essència</em></h2>
+      <p class="cita">Som la Rosa i l'Eli, un duet vocal de Tarragona que neix de la complicitat de tota una vida cantant juntes.</p>
+      <p>Dues veus que s'escolten i busquen l'equilibri, la calidesa i la naturalitat en cada interpretació.</p>
+      <p>Creem i representem <strong>espectacles musicals</strong> amb cançons pròpies, i també posem veu a <strong>bodes i celebracions</strong>.</p>
+      <p class="so"><span aria-hidden="true">🔊</span><span>Disposem d'<strong>equip de so propi</strong> per a formats petits, perquè no us hàgiu de preocupar de res, només de gaudir de la música.</span></p>
+    </div>
+    <div class="tres revela">
+      <a href="nadal/"><span class="ic" aria-hidden="true">✦</span><span><b>El Nadal [manual d'ús]</b><span>Nadales per cantar tots junts, amb humor</span></span><span class="fl" aria-hidden="true">→</span></a>
+      <a href="taverna/"><span class="ic" aria-hidden="true">⚓</span><span><b>La Taverna de la Lola</b><span>Havaneres, boleros i rumbes amb històries de mar</span></span><span class="fl" aria-hidden="true">→</span></a>
+      <a href="#altres"><span class="ic" aria-hidden="true">🎭</span><span><b>Altres espectacles</b><span>Sota el mantell estelat i Celler de vida</span></span><span class="fl" aria-hidden="true">→</span></a>
+      <a href="#bodes"><span class="ic" aria-hidden="true">💍</span><span><b>Bodes i celebracions</b><span>Cerimònies, aniversaris, empreses i homenatges</span></span><span class="fl" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="wrap galeria">
+    <img class="revela" src="img/foto-1.jpg" alt="La Rosa i l'Eli davant d'un mur de pedra" width="1094" height="1400" loading="lazy">
+    <img class="revela" src="img/foto-2.jpg" alt="La Rosa i l'Eli en un camí entre arbres" width="936" height="1400" loading="lazy">
+    <img class="revela" src="img/foto-3.jpg" alt="La Rosa i l'Eli al costat d'una font amb un cap de lleó" width="742" height="900" loading="lazy">
+    <img class="revela" src="img/foto-4.jpg" alt="La Rosa i l'Eli davant d'una porta de fusta" width="1400" height="1400" loading="lazy">
   </div>
 </section>
 
@@ -437,7 +488,7 @@ footer p{margin:4px 0}
     <div class="revela">
       <p class="etiqueta">Contacte</p>
       <h2>Parlem del <em>vostre moment</em></h2>
-      <p class="lead">Expliqueu-nos què teniu pensat i us respondrem amb la disponibilitat i una proposta a mida.</p>
+      <p class="lead">Voleu un dels nostres espectacles per al vostre municipi o entitat, o música per a una boda o celebració? Expliqueu-nos què teniu pensat i us respondrem amb la disponibilitat i una proposta a mida.</p>
       <ul class="directe">
         <li><a href="tel:+34666607600"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>TELÈFON (ELI)</small><b>666 607 600</b></span></a></li>
         <li><a href="mailto:duosuay@gmail.com"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>CORREU</small><b>duosuay@gmail.com</b></span></a></li>
@@ -451,8 +502,8 @@ footer p{margin:4px 0}
         <div class="camp"><label for="f-tel">Telèfon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
         <div class="camp"><label for="f-tipus">Què us interessa?</label>
           <select id="f-tipus" name="tipus">
-            <option>Boda</option><option>Esdeveniment o celebració</option>
             <option>El Nadal [manual d'ús]</option><option>La Taverna de la Lola</option><option>Sota el mantell estelat</option><option>Celler de vida</option>
+            <option>Boda</option><option>Esdeveniment o celebració</option>
             <option>Una altra cosa</option>
           </select></div>
         <div class="camp"><label for="f-data">Data aproximada</label><input id="f-data" name="data" placeholder="p. ex. 14 de juny de 2027"></div>
