@@ -15,370 +15,55 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --fosc:#1e1814; --fosc2:#2a221c;
-  --ocre:#cf9f58; --ocre2:#e9c88f; --ocre3:#a97a35;
-  --paper:#f8f3eb; --paper2:#efe6d8; --blanc:#fffdf9;
-  --tinta:#2b2420; --tinta2:#6e6157; --vora:#e2d6c4;
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%;height:auto}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
-h2{font-size:clamp(1.75rem,3.6vw,2.5rem);margin-bottom:8px}
-h2 em{font-style:italic;color:var(--ocre3)}
-.etiqueta{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ocre3);margin:0 0 8px;display:flex;align-items:center;gap:12px}
-.etiqueta::before{content:"";width:28px;height:1px;background:currentColor}
-.lead{font-size:1.02rem;color:var(--tinta2);max-width:38em;margin:0}
-.sec{padding:52px 0}
-
-/* Botons */
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem;text-decoration:none;border-radius:999px;padding:12px 22px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;font-family:var(--sans)}
-.btn-ocre{background:var(--ocre);color:#2a1a06;box-shadow:0 8px 22px rgba(207,159,88,.3)}
-.btn-ocre:hover{background:var(--ocre2);transform:translateY(-2px)}
-.btn-linia{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.btn-linia:hover{background:rgba(207,159,88,.15)}
-
-/* Menú */
-.menu{position:absolute;top:0;left:0;right:0;z-index:5}
-.menu .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
-.menu .marca{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ocre2);text-decoration:none;letter-spacing:.04em}
-.menu ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-.menu ul a{color:#e8ddd0;text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.03em}
-.menu ul a:hover{color:var(--ocre2)}
-
-/* Portada */
-.hero{position:relative;background:radial-gradient(ellipse at 80% 10%,#3a2c20 0%,var(--fosc) 60%);color:#f3ebe1;overflow:hidden}
-.hero svg.ones{position:absolute;left:0;right:0;bottom:70px;width:100%;height:220px;opacity:.22;pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:76px;padding-bottom:56px;position:relative}
-.hero .logo{width:min(280px,60vw);height:auto;margin:0 0 6px -10px}
-.hero h1{font-size:clamp(2rem,4.2vw,3rem);font-style:italic;font-weight:500;color:#fff;margin-bottom:12px}
-.hero .sub{font-size:1.04rem;color:#cdbfb0;max-width:31em;margin:0 0 22px}
-.hero .sub strong{color:#fff;font-weight:600}
-.botons{display:flex;flex-wrap:wrap;gap:12px}
-.foto{position:relative;justify-self:center;width:min(320px,86vw)}
-.foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:200px 200px 18px 18px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.foto::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(207,159,88,.45);border-radius:214px 214px 26px 26px;pointer-events:none}
-.foto .peu{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--ocre);color:#2a1a06;font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-
-/* Nosaltres */
-.nosaltres-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.cita{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,1.95rem);font-style:italic;line-height:1.3;color:var(--tinta);margin:0 0 12px;padding-left:18px;border-left:2px solid var(--ocre)}
-.nosaltres p{color:var(--tinta2);margin:0 0 8px}
-.tres{display:grid;gap:10px}
-.tres a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:var(--blanc);border:1px solid var(--vora);border-radius:16px;padding:11px 16px;text-decoration:none;transition:border-color .2s,transform .2s}
-.tres a:hover{border-color:var(--ocre);transform:translateX(4px)}
-.tres .ic{width:44px;height:44px;border-radius:50%;background:var(--paper2);display:grid;place-items:center;font-size:1.5rem}
-.tres b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.1}
-.tres span{font-size:.92rem;color:var(--tinta2)}
-.tres .fl{color:var(--ocre3);font-size:1.3rem}
-.nosaltres strong{color:var(--tinta);font-weight:600}
-.so{display:flex;gap:14px;align-items:flex-start;background:var(--blanc);border:1px solid var(--vora);border-radius:16px;padding:12px 16px;margin-top:14px!important}
-.so>span:first-child{font-size:1.4rem;line-height:1.2}
-.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
-.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:16px;box-shadow:0 14px 30px rgba(40,25,10,.14)}
-
-/* Espectacles */
-.espectacles{background:var(--fosc);color:#efe5d8}
-.espectacles h2 em{color:var(--ocre2)}
-.espectacles .etiqueta{color:var(--ocre)}
-.espectacles .lead{color:#b9aa9a}
-.cartes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
-.esp{position:relative;border-radius:20px;padding:22px 22px 20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);transition:transform .25s}
-.esp:hover{transform:translateY(-4px)}
-.esp .gen{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 6px}
-.esp h3{font-size:1.8rem;margin-bottom:8px}
-.esp p{margin:0 0 12px;font-size:.95rem;color:rgba(255,255,255,.78)}
-.esp .xips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px}
-.esp .xips span{font-size:.78rem;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
-.esp .btn{align-self:flex-start;padding:10px 20px;font-size:.9rem}
-.esp .estat{align-self:flex-start;margin-bottom:10px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--ocre);color:#2a1a06}
-.llisca{display:none;font-size:.82rem;color:#b9aa9a;margin:14px 0 -6px}
-.esp .marca{position:absolute;right:-14px;bottom:-24px;font-size:9rem;opacity:.07;line-height:1;pointer-events:none}
-.e-nadal{background:radial-gradient(ellipse at 70% 0%,#1f5a45 0%,#0d2a22 70%)}
-.e-nadal h3{color:#f3d58c}
-.e-nadal .btn{background:#d9a84e;color:#3a2408}
-.e-taverna{background:radial-gradient(ellipse at 50% -10%,#2f6a9a 0%,#163a5f 45%,#0e2741 90%)}
-.e-taverna h3{color:#f3e6cf}
-.e-taverna .btn{background:#d9774f;color:#fff}
-.e-mantell{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 18%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 40% 75%,#fff7 50%,transparent 51%),radial-gradient(ellipse at 50% -10%,#2b3f7a 0%,#0e1430 75%)}
-.e-mantell h3{color:#f3d58c}
-.e-celler{background:radial-gradient(ellipse at 30% -10%,#6b2a3a 0%,#2a0f17 75%)}
-.e-celler h3{color:#f3d9a8}
-.e-mantell .btn,.e-celler .btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
-.e-mantell .btn:hover,.e-celler .btn:hover{box-shadow:inset 0 0 0 1.5px #fff}
-
-/* Portada: espectacles destacats */
-.hero .destacats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.hero .destacats a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.9rem;font-weight:500;color:#efe5d8;padding:8px 14px;border-radius:999px;border:1px solid rgba(207,159,88,.45);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
-.hero .destacats a:hover{background:rgba(207,159,88,.15);border-color:var(--ocre)}
-.hero .destacats b{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ocre2)}
-
-/* Espectacles grans (Nadal i Taverna) */
-.grans{display:grid;gap:18px;margin-top:26px}
-.gran{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:center;padding:24px}
-.gran:hover{transform:none}
-.gran.inv{grid-template-columns:1.15fr 1fr}
-.gran.inv .text{order:2}
-.gran h3{font-size:clamp(2rem,3.4vw,2.6rem)}
-.gran .text p{font-size:1rem}
-.gran .xips{margin:4px 0 16px}
-.gran .accions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.gran .mitja{position:relative;margin:0}
-.gran .mitja .yt,.gran .mitja img{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#000}
-.gran .mitja img{object-fit:cover}
-.gran .mitja iframe{width:100%;height:100%;border:0;display:block}
-.gran figcaption{font-size:.84rem;color:rgba(255,255,255,.7);margin-top:8px}
-.gran figcaption b{color:#fff;font-weight:600}
-.btn-clar{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
-.btn-clar:hover{box-shadow:inset 0 0 0 1.5px #fff}
-.e-taverna .btn.btn-clar,.e-nadal .btn.btn-clar{background:transparent;color:#fff}
-.altres-tit{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:#efe5d8;margin:34px 0 0}
-.altres-tit+.lead{font-size:.95rem}
-.cartes.petites{margin-top:14px}
-.cartes.petites .esp h3{font-size:1.5rem}
-
-/* Bodes */
-.bodes-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.passos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
-.passos li{display:grid;grid-template-columns:38px 1fr;gap:14px}
-.passos .n{width:38px;height:38px;border-radius:50%;border:1px solid var(--ocre);color:var(--ocre3);display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;font-weight:600}
-.passos b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.2;margin-bottom:2px}
-.passos p{margin:0;color:var(--tinta2);font-size:.97rem}
-.repertori{background:var(--blanc);border:1px solid var(--vora);border-radius:20px;padding:22px 24px 18px}
-.repertori h3{font-size:1.7rem;margin-bottom:4px}
-.repertori .petit{font-size:.88rem;color:var(--tinta2);margin:0 0 10px}
-.repertori ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
-.repertori li{break-inside:avoid;padding:4px 0;border-bottom:1px dashed var(--vora);font-size:.93rem;line-height:1.35}
-.repertori li b{display:block;font-weight:600}
-.repertori li span{color:var(--tinta2);font-size:.84rem}
-.repertori .nota{margin:10px 0 0;font-size:.92rem;color:var(--tinta2)}
-
-/* Escolteu-nos */
-.escolta{background:var(--paper2)}
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:18px;margin-top:22px}
-.video{margin:0}
-.video .marc{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 18px 40px rgba(40,25,10,.18)}
-.video video{width:100%;height:100%;object-fit:cover}
-.video .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));border:0;cursor:pointer;padding:0}
-.video .play span{width:68px;height:68px;border-radius:50%;background:rgba(255,253,249,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s}
-.video .play:hover span{transform:scale(1.08)}
-.video .play svg{width:26px;height:26px;margin-left:4px;fill:var(--fosc)}
-.video figcaption{margin-top:8px;font-family:var(--serif);font-size:1.2rem;font-weight:600;text-align:center}
-.video figcaption small{display:block;font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--tinta2)}
-.pistes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px auto 0;max-width:700px}
-.pista{display:flex;align-items:center;gap:14px;width:100%;background:var(--blanc);border:1px solid var(--vora);border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit;color:inherit;text-align:left;transition:border-color .2s}
-.pista:hover,.pista.sona{border-color:var(--ocre)}
-.pista .bt{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ocre);display:grid;place-items:center}
-.pista .bt svg{width:16px;height:16px;fill:#2a1a06}
-.pista .tx{flex:1;min-width:0}
-.pista b{display:block;font-weight:600;font-size:.98rem}
-.pista span{font-size:.84rem;color:var(--tinta2)}
-.pista .barra{height:3px;border-radius:2px;background:var(--vora);margin-top:8px;overflow:hidden}
-.pista .barra i{display:block;height:100%;width:0;background:var(--ocre)}
-.pista .dur{flex:none;font-size:.84rem;color:var(--tinta2);font-variant-numeric:tabular-nums}
-
-/* Esdeveniments */
-.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
-.moment{background:var(--blanc);border:1px solid var(--vora);border-radius:18px;padding:16px 16px}
-.moment .ic{font-size:1.5rem;margin-bottom:4px}
-.moment h3{font-size:1.3rem;margin-bottom:4px}
-.moment p{margin:0;font-size:.93rem;color:var(--tinta2)}
-
-/* Contacte */
-.contacte{background:radial-gradient(ellipse at 15% 0%,#3a2c20 0%,var(--fosc) 60%);color:#efe5d8}
-.contacte .etiqueta{color:var(--ocre)}
-.contacte h2 em{color:var(--ocre2)}
-.contacte .lead{color:#b9aa9a}
-.contacte-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
-.directe{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
-.directe a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#efe5d8}
-.directe .ic{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid rgba(207,159,88,.5);display:grid;place-items:center}
-.directe .ic svg{width:20px;height:20px;fill:none;stroke:var(--ocre2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.directe small{display:block;font-size:.78rem;color:#9d8e7f;letter-spacing:.06em}
-.directe a:hover b{color:var(--ocre2)}
-.formulari{background:var(--paper);color:var(--tinta);border-radius:22px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.camps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.camp{display:flex;flex-direction:column;gap:4px}
-.camp.ample{grid-column:1/-1}
-.camp label{font-size:.82rem;font-weight:600;color:var(--tinta2)}
-.camp input,.camp select,.camp textarea{font:inherit;font-size:.98rem;padding:9px 12px;border-radius:10px;border:1px solid var(--vora);background:var(--blanc);color:var(--tinta);width:100%}
-.camp textarea{min-height:76px;resize:vertical}
-.camp input:focus,.camp select:focus,.camp textarea:focus{outline:2px solid var(--ocre);outline-offset:1px;border-color:transparent}
-.formulari .btn{margin-top:14px;width:100%;justify-content:center}
-.formulari .avis{font-size:.8rem;color:var(--tinta2);text-align:center;margin:8px 0 0}
-.camp.error input{border-color:#b3261e}
-
-footer{background:#15110e;color:#8f8173;text-align:center;padding:24px 20px;font-size:.86rem}
-footer img{width:96px;height:auto;margin:0 auto 6px;opacity:.85}
-footer p{margin:4px 0}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--fosc);color:#fff;padding:14px 22px;border-radius:14px;font-size:.92rem;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .35s;z-index:20;max-width:calc(100% - 32px)}
-.toast.vist{transform:translate(-50%,0)}
-
-.revela{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.revela.vist{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-@media (max-width:900px){
-  .menu{display:none}
-  .hero-grid,.nosaltres-grid,.bodes-grid,.contacte-grid{grid-template-columns:1fr;gap:26px}
-  .hero .hero-grid{padding-top:30px;padding-bottom:44px}
-  .foto{width:min(230px,62vw)}
-  .cartes{grid-template-columns:1fr}
-  .gran,.gran.inv{grid-template-columns:1fr;gap:16px;padding:20px 18px}
-  .gran.inv .text{order:0}
-  .moments{grid-template-columns:1fr 1fr}
-  .galeria{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
-  .galeria img{border-radius:10px}
-  .sec{padding:38px 0}
-}
-@media (max-width:640px){
-  .wrap{padding:0 16px}
-  .videos{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-16px;margin-right:-16px;padding:0 16px 8px;scrollbar-width:none}
-  .videos::-webkit-scrollbar{display:none}
-  .video{flex:0 0 52%;scroll-snap-align:start}
-  .pistes{grid-template-columns:1fr}
-  .camp label{font-size:.76rem}
-  .moment{padding:12px}
-  .moment p{font-size:.86rem}
-  .moment h3{font-size:1.15rem}
-  /* Espectacles: es passen fent lliscar el dit */
-  .cartes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-16px;margin-right:-16px;padding:0 16px 8px;scrollbar-width:none}
-  .cartes::-webkit-scrollbar{display:none}
-  .cartes>.esp{flex:0 0 86%;scroll-snap-align:start}
-  .esp:hover{transform:none}
-  .llisca{display:block}
-  .repertori{padding:18px 16px}
-  .repertori ul{columns:1}
-  .formulari{padding:18px 14px}
-  .esp{padding:20px 18px 18px}
-  .esp h3{font-size:1.6rem}
-}
-</style>
-<link rel="stylesheet" href="./teatre.css">
-<script src="./teatre.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="contemporani.css">
+<script src="teatre.js" defer></script>
 <link rel="canonical" href="https://duosuay.com/">
-</head>
-<body class="portada">
-
-<nav class="menu" aria-label="Menú principal">
-  <div class="wrap">
-    <a class="marca" href="#">Duo Suay</a>
-    <ul>
-      <li><a href="#espectacles">Espectacles</a></li>
-      <li><a href="#videoclip">Videoclip</a></li>
-      <li><a href="#nosaltres">Nosaltres</a></li>
-      <li><a href="#bodes">Bodes i celebracions</a></li>
-      <li><a href="#contacte">Contacte</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ============ PORTADA ============ -->
-<header class="hero">
-  <svg class="ones" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-    <g fill="none" stroke="#cf9f58" stroke-width="1.2">
-      <path d="M0 120 C200 40 380 200 600 110 S1000 30 1200 120"/>
-      <path d="M0 140 C220 70 400 210 620 130 S1010 60 1200 140"/>
-      <path d="M0 100 C180 30 420 170 640 90 S980 20 1200 96"/>
-      <path d="M0 160 C240 100 380 220 600 150 S1020 90 1200 165"/>
-      <path d="M0 80 C210 10 400 150 610 70 S990 0 1200 74"/>
-    </g>
-  </svg>
-  <div class="wrap hero-grid">
-    <div>
-      <img class="logo" src="img/logo.png" alt="Duo Suay" width="640" height="330">
-      <p class="pretitle">Música · Paraula · Complicitat</p><h1>Espectacles musicals<br>amb <em>dues veus</em></h1>
-      <p class="sub">Som la <strong>Rosa</strong> i l'<strong>Eli</strong>, un duet vocal de Tarragona. Portem als escenaris <strong>espectacles musicals propis</strong>, amb cançons i històries per a tots els públics. I continuem posant veu a bodes i celebracions.</p>
-      <div class="botons">
-        <a class="btn btn-ocre" href="#espectacles">Descobriu els espectacles</a>
-        <a class="btn btn-linia" href="#videoclip">Mireu el videoclip ▶</a>
-      </div>
-      <div class="destacats">
-        <a href="nadal/index.html"><span aria-hidden="true">✦</span><b>El Nadal [manual d'ús]</b><span aria-hidden="true">→</span></a>
-        <a href="taverna/index.html"><span aria-hidden="true">⚓</span><b>La Taverna de la Lola</b><span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <div class="foto">
-      <img src="img/foto-1.jpg" alt="La Rosa i l'Eli davant d'un mur de pedra" width="1094" height="1400">
-      <span class="peu">Rosa Sanahuja · Eli Muñoz</span>
-    </div>
-  </div>
-</header>
-
-<!-- ============ ESPECTACLES ============ -->
-<section class="sec espectacles" id="espectacles">
-  <div class="wrap">
-    <div class="revela">
-      <p class="etiqueta">La nostra cartellera</p>
-      <h2>Històries que <em>es canten</em></h2>
-      <p class="lead">Espectacles musicals de petit format per a ajuntaments, teatres, biblioteques, fires, cellers i entitats. Dues veus en directe, cançons pròpies i molta complicitat amb el públic.</p>
-    </div>
-    <div class="grans">
-      <article class="esp e-nadal gran revela">
-        <div class="text">
+</head><body class="nou">
+<a class="skip" href="#espectacles">Anar al contingut</a>
+<nav class="menu" aria-label="Menú principal"><div class="wrap">
+<a class="marca" href="#" aria-label="Duo Suay, inici">DUO SUAY<span>ROSA SANAHUJA · ELI MUÑOZ</span></a>
+<ul><li><a href="#espectacles">Espectacles</a></li><li><a href="#nosaltres">El duet</a></li><li><a href="#escolteu">Escolteu-nos</a></li><li><a href="#bodes">Celebracions</a></li><li><a href="#contacte">Parlem-ne</a></li></ul></div></nav>
+<header class="escena">
+<div class="escena-foto"><img src="img/foto-1.jpg" alt="La Rosa i l'Eli davant d'un mur de pedra" width="1094" height="1400" fetchpriority="high"></div>
+<div class="wrap escena-content"><p class="eyebrow">DUET VOCAL · TARRAGONA</p><h1>Dues veus.<br><em>Tot un món.</em></h1><p class="escena-sub">Música, històries i complicitat.<br>Espectacles musicals amb ànima pròpia.</p><div class="hero-actions"><a class="btn primary" href="#espectacles">Entreu al nostre univers</a><a class="watch" href="#videoclip"><span class="play-icon" aria-hidden="true">▶</span> Veure i escoltar</a></div></div>
+<div class="escena-foot wrap"><span>ROSA SANAHUJA & ELI MUÑOZ</span><span>CANÇONS PRÒPIES · EMOCIONS COMPARTIDES</span></div></header>
+<main>
+<div class="ribbon" aria-hidden="true"><div>MÚSICA EN DIRECTE <i>✦</i> HISTÒRIES QUE ES CANTEN <i>✦</i> DUO SUAY <i>✦</i> MÚSICA EN DIRECTE <i>✦</i> HISTÒRIES QUE ES CANTEN <i>✦</i> DUO SUAY <i>✦</i></div></div>
+<section class="manifest wrap"><p class="eyebrow">PETIT FORMAT. GRANS HISTÒRIES.</p><div class="manifest-grid"><h2>Hi ha històries<br>que només es poden<br><em>explicar cantant.</em></h2><div><p>Som la <strong>Rosa</strong> i l'<strong>Eli</strong>, un duet vocal de Tarragona. Portem als escenaris <strong>espectacles musicals propis</strong>, amb cançons i històries per a tots els públics. I continuem posant veu a bodes i celebracions.</p><a class="text-link" href="#nosaltres">Coneixeu el duet</a></div></div></section>
+<section class="cartellera" id="espectacles"><div class="wrap"><div class="section-top"><div><p class="eyebrow">EL NOSTRE UNIVERS</p><h2>En <em>cartell.</em></h2></div><p>Quatre espectacles.<br>Quatre maneres de sentir la música.</p></div><p class="intro-shows">Espectacles musicals de petit format per a ajuntaments, teatres, biblioteques, fires, cellers i entitats. Dues veus en directe, cançons pròpies i molta complicitat amb el públic.</p><div class="show-grid"><article class="show reveal"><a href="nadal/index.html" class="poster poster-nadal" aria-label="Descobriu El Nadal manual d'ús"><span class="poster-kicker">DUO SUAY PRESENTA</span><div class="poster-star" aria-hidden="true">✦</div><div class="poster-title">El Nadal<em>[manual d'ús]</em></div><span class="poster-bottom">UN NADAL PER CANTAR-LO JUNTS</span><span class="poster-open">Descobriu-lo</span></a><div class="show-info">
           <span class="estat">Temporada de Nadal</span>
           <p class="gen">Espectacle musical dramatitzat</p>
           <h3>El Nadal [manual d'ús]</h3>
           <p>Vuit nadales per cantar tots junts i unes intervencions parlades plenes d'humor. El Nadal el fem entre tots, i és apte per a tots els públics.</p>
           <div class="xips"><span>45 minuts</span><span>8 nadales</span><span>Tots els públics</span></div>
           <div class="accions"><a class="btn" href="nadal/index.html">Descobriu l'espectacle</a></div>
-        </div>
-        <figure class="mitja" id="videoclip">
-          <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/RwK7o7uyD2Q?rel=0" title="Llums de Nadal — Duo Suay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <figcaption><b>Nou videoclip: «Llums de Nadal»</b> · la cançó pròpia amb què s'acaba l'espectacle.</figcaption>
-        </figure>
-        <div class="marca" aria-hidden="true">✦</div>
-      </article>
-      <article class="esp e-taverna gran inv revela">
-        <div class="text">
+        </div></article><article class="show reveal"><a href="taverna/index.html" class="poster poster-taverna" aria-label="Descobriu La Taverna de la Lola"><img src="taverna/img/taverna-il.png" alt="La taverna marinera de la Lola" loading="lazy"><span class="poster-kicker">HAVANERES · BOLEROS · RUMBES</span><div class="poster-title">La Taverna<em>de la Lola</em></div><span class="poster-open">Descobriu-la</span></a><div class="show-info">
           <p class="gen">Concert · Havaneres, boleros, valsets i rumbes</p>
           <h3>La Taverna de la Lola</h3>
           <p>Una taverna marinera on la música, la paraula i la memòria es donen la mà a partir de les històries de la gent del mar. Càlid, proper i amb moltes cançons pròpies.</p>
           <div class="xips"><span>60 minuts</span><span>Dues veus</span><span>Cançons pròpies</span></div>
-          <div class="accions"><a class="btn" href="taverna/index.html">Descobriu l'espectacle</a><a class="btn btn-clar" href="taverna/index.html#cancons">Escolteu-ne les cançons ♪</a></div>
-        </div>
-        <figure class="mitja">
-          <a href="taverna/index.html"><img src="taverna/img/compartir-taverna.jpg" alt="Cartell de La Taverna de la Lola" width="1200" height="675" loading="lazy"></a>
-        </figure>
-        <div class="marca" aria-hidden="true">⚓</div>
-      </article>
-    </div>
+          <div class="accions"><a class="btn" href="taverna/index.html">Descobriu l'espectacle</a><a class="btn btn-clar" href="taverna/index.html#cancons">Escolteu-ne les cançons </a></div>
+        </div></article></div><div class="other-shows" id="altres"><article class="other-show e-mantell revela">
 
-    <h3 class="altres-tit revela" id="altres">Altres espectacles</h3>
-    <p class="llisca">Llisqueu per veure'ls →</p>
-    <div class="cartes petites">
-      <article class="esp e-mantell revela">
-        <div class="marca" aria-hidden="true">📜</div>
         <p class="gen">Espectacle medieval · Trobairitz, pergamins i auques</p>
         <h3>Sota el mantell estelat</h3>
         <p>Dues trobairitz arriben a la fira amb una arqueta i cinc pergamins lligats amb cintes de colors. Una donzella, un pastor, un comte, una comtessa i un frare que ven relíquies… i, al final, se sap qui els va escriure.</p>
         <div class="xips"><span>40 minuts</span><span>5 cançons pròpies</span><span>Per a fires medievals</span></div>
         <a class="btn" href="#contacte" data-tria="Sota el mantell estelat">Demaneu-nos informació</a>
-      </article>
-      <article class="esp e-celler revela">
+      </article><article class="other-show e-celler revela">
         <span class="estat">Nou</span>
-        <div class="marca" aria-hidden="true">🍇</div>
+
         <p class="gen">Teatre musical · Una vida entre vinyes</p>
         <h3>Celler de vida</h3>
         <p>S'ha acabat la verema i el poble és convidat al celler del mas. Aquest any la mestressa ja no hi és, i la seva filla i la seva nora llegeixen el discurs que va deixar escrit. Una història sobre com la vida continua, amb saba nova.</p>
         <div class="xips"><span>40 minuts</span><span>5 cançons pròpies</span><span>Per a cellers i teatres</span></div>
         <a class="btn" href="#contacte" data-tria="Celler de vida">Demaneu-nos informació</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ NOSALTRES ============ -->
-<section class="sec nosaltres" id="nosaltres">
-  <div class="wrap nosaltres-grid">
+      </article></div></div></section><section class="clip-section" id="videoclip"><div class="wrap clip-layout"><div><p class="eyebrow">IMATGES QUE SONEN</p><h2>Un tast del<br><em>nostre món.</em></h2></div><figure class="mitja">
+          <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/RwK7o7uyD2Q?rel=0" title="Llums de Nadal — Duo Suay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption><b>Nou videoclip: «Llums de Nadal»</b> · la cançó pròpia amb què s'acaba l'espectacle.</figcaption>
+        </figure></div></section><section class="sec nosaltres" id="nosaltres">
+  <div class="wrap nosaltres-grid"><figure class="portrait"><img src="img/foto-3.jpg" alt="La Rosa i l’Eli, al costat d’una font de pedra" loading="lazy"><figcaption>ROSA & ELI · DUO SUAY</figcaption></figure>
     <div class="revela">
       <p class="etiqueta">Nosaltres</p>
       <h2>Dues veus, <em>una mateixa essència</em></h2>
@@ -387,64 +72,18 @@ footer p{margin:4px 0}
       <p>Creem i representem <strong>espectacles musicals</strong> amb cançons pròpies, i també posem veu a <strong>bodes i celebracions</strong>.</p>
       <p class="so"><span aria-hidden="true">🔊</span><span>Disposem d'<strong>equip de so propi</strong> per a formats petits, perquè no us hàgiu de preocupar de res, només de gaudir de la música.</span></p>
     </div>
-    <div class="tres revela">
-      <a href="nadal/index.html"><span class="ic" aria-hidden="true">✦</span><span><b>El Nadal [manual d'ús]</b><span>Nadales per cantar tots junts, amb humor</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="taverna/index.html"><span class="ic" aria-hidden="true">⚓</span><span><b>La Taverna de la Lola</b><span>Havaneres, boleros i rumbes amb històries de mar</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="#altres"><span class="ic" aria-hidden="true">🎭</span><span><b>Altres espectacles</b><span>Sota el mantell estelat i Celler de vida</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="#bodes"><span class="ic" aria-hidden="true">💍</span><span><b>Bodes i celebracions</b><span>Cerimònies, aniversaris, empreses i homenatges</span></span><span class="fl" aria-hidden="true">→</span></a>
     </div>
-  </div>
   <div class="wrap galeria">
     <img class="revela" src="img/foto-1.jpg" alt="La Rosa i l'Eli davant d'un mur de pedra" width="1094" height="1400" loading="lazy">
     <img class="revela" src="img/foto-2.jpg" alt="La Rosa i l'Eli en un camí entre arbres" width="936" height="1400" loading="lazy">
     <img class="revela" src="img/foto-3.jpg" alt="La Rosa i l'Eli al costat d'una font amb un cap de lleó" width="742" height="900" loading="lazy">
     <img class="revela" src="img/foto-4.jpg" alt="La Rosa i l'Eli davant d'una porta de fusta" width="1400" height="1400" loading="lazy">
   </div>
-</section>
-
-<!-- ============ BODES ============ -->
-<section class="sec" id="bodes">
-  <div class="wrap bodes-grid">
-    <div class="revela">
-      <p class="etiqueta">Bodes</p>
-      <h2>El «sí, vull» amb <em>la millor banda sonora</em></h2>
-      <p class="lead">Posem veu als moments més solemnes i emocionants del vostre enllaç.</p>
-      <ol class="passos">
-        <li><span class="n">1</span><div><b>Assessorament musical</b><p>Us ajudem a triar les cançons clau (entrada, anells, vots, sortida…) perquè la cerimònia tingui un fil conductor.</p></div></li>
-        <li><span class="n">2</span><div><b>Repertori a la vostra mida</b><p>Trieu entre les cançons que us proposem. I si teniu «aquella» cançó especial, en parlem i valorem preparar-la.</p></div></li>
-        <li><span class="n">3</span><div><b>Dues veus en directe</b><p>El dia de la boda, només us haureu de preocupar d'emocionar-vos.</p></div></li>
-      </ol>
-      <div class="botons" style="margin-top:20px"><a class="btn btn-ocre" href="#contacte" data-tria="Boda">Consulteu la vostra data</a></div>
-    </div>
-    <div class="repertori revela">
-      <h3>La nostra proposta</h3>
-      <p class="petit">Algunes de les cançons que us podem cantar</p>
-      <ul>
-        <li><b>A Million Dreams</b><span>The Greatest Showman</span></li>
-        <li><b>All of Me</b><span>John Legend</span></li>
-        <li><b>Boig per tu</b><span>Sau</span></li>
-        <li><b>Compta amb mi</b><span>Txarango</span></li>
-        <li><b>Escriurem</b><span>Miki Núñez</span></li>
-        <li><b>Hallelujah</b><span>Leonard Cohen</span></li>
-        <li><b>Marry You</b><span>Bruno Mars</span></li>
-        <li><b>Paraules d'amor</b><span>Joan Manuel Serrat</span></li>
-        <li><b>Perfect</b><span>Ed Sheeran</span></li>
-        <li><b>Que tinguem sort</b><span>Lluís Llach</span></li>
-        <li><b>To Love You More</b><span>Céline Dion</span></li>
-        <li><b>True Colors</b><span>Cyndi Lauper</span></li>
-        <li><b>You Are the Reason</b><span>Calum Scott</span></li>
-      </ul>
-      <p class="nota">Escolteu-ne algunes una mica més avall ↓</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ESCOLTEU-NOS ============ -->
-<section class="sec escolta" id="escolteu">
+</section><section class="sec escolta" id="escolteu">
   <div class="wrap">
     <div class="revela">
       <p class="etiqueta">Escolteu-nos</p>
-      <h2>Així <em>sonem</em></h2>
+      <h2>Doneu-li al <em>play.</em></h2>
       <p class="lead">Gravacions en directe i a l'estudi. Per a la música dels espectacles, visiteu la pàgina de cada un.</p>
     </div>
     <div class="videos">
@@ -466,10 +105,41 @@ footer p{margin:4px 0}
       <button class="pista" type="button" data-src="audio/paraules-damor.mp3"><span class="bt"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></span><span class="tx"><b>Paraules d'amor</b><span>Joan Manuel Serrat</span><span class="barra"><i></i></span></span><span class="dur">3:30</span></button>
     </div>
   </div>
-</section>
-
-<!-- ============ ESDEVENIMENTS ============ -->
-<section class="sec" id="esdeveniments">
+</section><section class="sec" id="bodes">
+  <div class="wrap bodes-grid">
+    <div class="revela">
+      <p class="etiqueta">Bodes</p>
+      <h2>El «sí, vull» amb <em>la millor banda sonora</em></h2>
+      <p class="lead">Posem veu als moments més solemnes i emocionants del vostre enllaç.</p>
+      <ol class="passos">
+        <li><span class="n">1</span><div><b>Assessorament musical</b><p>Us ajudem a triar les cançons clau (entrada, anells, vots, sortida…) perquè la cerimònia tingui un fil conductor.</p></div></li>
+        <li><span class="n">2</span><div><b>Repertori a la vostra mida</b><p>Trieu entre les cançons que us proposem. I si teniu «aquella» cançó especial, en parlem i valorem preparar-la.</p></div></li>
+        <li><span class="n">3</span><div><b>Dues veus en directe</b><p>El dia de la boda, només us haureu de preocupar d'emocionar-vos.</p></div></li>
+      </ol>
+      <div class="botons" style="margin-top:20px"><a class="btn btn-ocre" href="#contacte" data-tria="Boda">Consulteu la vostra data</a></div>
+    </div>
+    <details class="repertori revela"><summary>Exploreu el nostre repertori <span aria-hidden="true">+</span></summary><div class="repertori-inner">
+      <h3>La nostra proposta</h3>
+      <p class="petit">Algunes de les cançons que us podem cantar</p>
+      <ul>
+        <li><b>A Million Dreams</b><span>The Greatest Showman</span></li>
+        <li><b>All of Me</b><span>John Legend</span></li>
+        <li><b>Boig per tu</b><span>Sau</span></li>
+        <li><b>Compta amb mi</b><span>Txarango</span></li>
+        <li><b>Escriurem</b><span>Miki Núñez</span></li>
+        <li><b>Hallelujah</b><span>Leonard Cohen</span></li>
+        <li><b>Marry You</b><span>Bruno Mars</span></li>
+        <li><b>Paraules d'amor</b><span>Joan Manuel Serrat</span></li>
+        <li><b>Perfect</b><span>Ed Sheeran</span></li>
+        <li><b>Que tinguem sort</b><span>Lluís Llach</span></li>
+        <li><b>To Love You More</b><span>Céline Dion</span></li>
+        <li><b>True Colors</b><span>Cyndi Lauper</span></li>
+        <li><b>You Are the Reason</b><span>Calum Scott</span></li>
+      </ul>
+      <p class="nota">Escolteu-ne algunes una mica més avall ↓</p>
+    </div></details>
+  </div>
+</section><section class="sec" id="esdeveniments">
   <div class="wrap">
     <div class="revela">
       <p class="etiqueta">Esdeveniments</p>
@@ -483,14 +153,11 @@ footer p{margin:4px 0}
       <div class="moment revela"><div class="ic" aria-hidden="true">✨</div><h3>Moments de vida</h3><p>Batejos, comunions o un sopar especial amb amics sota les estrelles.</p></div>
     </div>
   </div>
-</section>
-
-<!-- ============ CONTACTE ============ -->
-<section class="sec contacte" id="contacte">
+</section><section class="sec contacte" id="contacte">
   <div class="wrap contacte-grid">
     <div class="revela">
       <p class="etiqueta">Contacte</p>
-      <h2>Parlem del <em>vostre moment</em></h2>
+      <h2>Fem que<br><em>passi.</em></h2>
       <p class="lead">Voleu un dels nostres espectacles per al vostre municipi o entitat, o música per a una boda o celebració? Expliqueu-nos què teniu pensat i us respondrem amb la disponibilitat i una proposta a mida.</p>
       <ul class="directe">
         <li><a href="tel:+34666607600"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>TELÈFON (ELI)</small><b>666 607 600</b></span></a></li>
@@ -517,16 +184,7 @@ footer p{margin:4px 0}
       <p class="avis">S'obrirà el vostre programa de correu amb la consulta preparada.</p>
     </form>
   </div>
-</section>
-
-<footer>
-  <img src="img/logo.png" alt="Duo Suay" width="640" height="330">
-  <p>Rosa Sanahuja i Eli Muñoz</p>
-  <p>© 2026 DUO SUAY · Tots els drets reservats</p>
-</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
+</section></main><footer><div class="wrap footer-top"><p>Rosa Sanahuja i Eli Muñoz<br>Duet vocal · Tarragona</p><a href="#">Tornar a l'inici</a><p>© 2026 DUO SUAY<br>Tots els drets reservats</p></div><div class="footer-word" aria-hidden="true">DUO SUAY</div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 var CONTACTE = 'duosuay@gmail.com';
 
 // ---------- Apareixença en fer scroll ----------
@@ -605,10 +263,6 @@ document.getElementById('form').addEventListener('submit', function(e){
   location.href = 'mailto:' + CONTACTE + '?subject=' + encodeURIComponent('Consulta: ' + tipus + ' — ' + f.nom.value) + '&body=' + encodeURIComponent(cos);
   toast('S\'està obrint el vostre correu…');
 });
-</script>
-
-
-<script>window.goatcounter={path:function(p){return "/duosuay"+p}}</script>
+</script><script src="contemporani.js" defer></script><script>window.goatcounter={path:function(p){return "/duosuay"+p}}</script>
 <script data-goatcounter="https://gobo26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
+</body></html>
