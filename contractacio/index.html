@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demaneu-nos informació — Duo Suay</title>
-<link rel="canonical" href="https://duosuay.com/contractacio/">
+
 <meta name="description" content="Sol·licitud d'informació per programar els espectacles musicals del Duo Suay.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0d2a22">
@@ -59,12 +59,15 @@ footer p{margin:4px 0}
 @media (max-width:900px){.grid{grid-template-columns:1fr;gap:34px}main{padding:35px 0}}
 @media (max-width:560px){.wrap{padding:0 16px}.camps{grid-template-columns:1fr}.formulari{padding:26px 18px 22px}.logo img{height:52px}}
 </style>
+<link rel="stylesheet" href="../teatre.css">
+<script src="../teatre.js" defer></script>
+<link rel="canonical" href="https://duosuay.com/contractacio/">
 </head>
-<body>
+<body class="interior">
 <main>
   <div class="wrap grid">
     <div>
-      <a class="logo" href="../"><img src="../img/logo.png" alt="Duo Suay" width="640" height="330"></a>
+      <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Duo Suay" width="640" height="330"></a>
       <p class="etiqueta">Contractació</p>
       <h1>Programeu el nostre espectacle musical dramatitzat, <em>apte per a tots els públics</em></h1>
       <p class="lead">Ajuntaments, biblioteques, entitats, escoles i empreses: expliqueu-nos què teniu pensat i us enviarem la proposta amb dates i condicions.</p>
@@ -103,7 +106,7 @@ footer p{margin:4px 0}
 </main>
 
 <footer>
-  <p><a href="../">Duo Suay</a> · Rosa Sanahuja i Eli Muñoz</p>
+  <p><a href="../index.html">Duo Suay</a> · Rosa Sanahuja i Eli Muñoz</p>
   <p>© 2026 DUO SUAY · Tots els drets reservats</p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -154,6 +157,8 @@ document.getElementById('copia').addEventListener('click', function(){
   }
 });
 </script>
+
+
 <script>window.goatcounter={path:function(p){return "/duosuay"+p}}</script>
 <script data-goatcounter="https://gobo26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -11,7 +11,7 @@
 <meta property="og:description" content="El Nadal [manual d'ús] i La Taverna de la Lola: espectacles musicals amb cançons pròpies. També bodes i celebracions.">
 <meta property="og:url" content="https://duosuay.com/">
 <meta property="og:image" content="https://duosuay.com/img/foto-1.jpg">
-<link rel="canonical" href="https://duosuay.com/">
+
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,8 +262,11 @@ footer p{margin:4px 0}
   .esp h3{font-size:1.6rem}
 }
 </style>
+<link rel="stylesheet" href="./teatre.css">
+<script src="./teatre.js" defer></script>
+<link rel="canonical" href="https://duosuay.com/">
 </head>
-<body>
+<body class="portada">
 
 <nav class="menu" aria-label="Menú principal">
   <div class="wrap">
@@ -292,15 +295,15 @@ footer p{margin:4px 0}
   <div class="wrap hero-grid">
     <div>
       <img class="logo" src="img/logo.png" alt="Duo Suay" width="640" height="330">
-      <h1>Espectacles musicals amb dues veus</h1>
+      <p class="pretitle">Música · Paraula · Complicitat</p><h1>Espectacles musicals<br>amb <em>dues veus</em></h1>
       <p class="sub">Som la <strong>Rosa</strong> i l'<strong>Eli</strong>, un duet vocal de Tarragona. Portem als escenaris <strong>espectacles musicals propis</strong>, amb cançons i històries per a tots els públics. I continuem posant veu a bodes i celebracions.</p>
       <div class="botons">
         <a class="btn btn-ocre" href="#espectacles">Descobriu els espectacles</a>
         <a class="btn btn-linia" href="#videoclip">Mireu el videoclip ▶</a>
       </div>
       <div class="destacats">
-        <a href="nadal/"><span aria-hidden="true">✦</span><b>El Nadal [manual d'ús]</b><span aria-hidden="true">→</span></a>
-        <a href="taverna/"><span aria-hidden="true">⚓</span><b>La Taverna de la Lola</b><span aria-hidden="true">→</span></a>
+        <a href="nadal/index.html"><span aria-hidden="true">✦</span><b>El Nadal [manual d'ús]</b><span aria-hidden="true">→</span></a>
+        <a href="taverna/index.html"><span aria-hidden="true">⚓</span><b>La Taverna de la Lola</b><span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="foto">
@@ -314,7 +317,7 @@ footer p{margin:4px 0}
 <section class="sec espectacles" id="espectacles">
   <div class="wrap">
     <div class="revela">
-      <p class="etiqueta">Espectacles</p>
+      <p class="etiqueta">La nostra cartellera</p>
       <h2>Històries que <em>es canten</em></h2>
       <p class="lead">Espectacles musicals de petit format per a ajuntaments, teatres, biblioteques, fires, cellers i entitats. Dues veus en directe, cançons pròpies i molta complicitat amb el públic.</p>
     </div>
@@ -326,7 +329,7 @@ footer p{margin:4px 0}
           <h3>El Nadal [manual d'ús]</h3>
           <p>Vuit nadales per cantar tots junts i unes intervencions parlades plenes d'humor. El Nadal el fem entre tots, i és apte per a tots els públics.</p>
           <div class="xips"><span>45 minuts</span><span>8 nadales</span><span>Tots els públics</span></div>
-          <div class="accions"><a class="btn" href="nadal/">Descobriu l'espectacle →</a></div>
+          <div class="accions"><a class="btn" href="nadal/index.html">Descobriu l'espectacle</a></div>
         </div>
         <figure class="mitja" id="videoclip">
           <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/RwK7o7uyD2Q?rel=0" title="Llums de Nadal — Duo Suay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
@@ -340,10 +343,10 @@ footer p{margin:4px 0}
           <h3>La Taverna de la Lola</h3>
           <p>Una taverna marinera on la música, la paraula i la memòria es donen la mà a partir de les històries de la gent del mar. Càlid, proper i amb moltes cançons pròpies.</p>
           <div class="xips"><span>60 minuts</span><span>Dues veus</span><span>Cançons pròpies</span></div>
-          <div class="accions"><a class="btn" href="taverna/">Descobriu l'espectacle →</a><a class="btn btn-clar" href="taverna/#cancons">Escolteu-ne les cançons ♪</a></div>
+          <div class="accions"><a class="btn" href="taverna/index.html">Descobriu l'espectacle</a><a class="btn btn-clar" href="taverna/index.html#cancons">Escolteu-ne les cançons ♪</a></div>
         </div>
         <figure class="mitja">
-          <a href="taverna/"><img src="taverna/img/compartir-taverna.jpg" alt="Cartell de La Taverna de la Lola" width="1200" height="675" loading="lazy"></a>
+          <a href="taverna/index.html"><img src="taverna/img/compartir-taverna.jpg" alt="Cartell de La Taverna de la Lola" width="1200" height="675" loading="lazy"></a>
         </figure>
         <div class="marca" aria-hidden="true">⚓</div>
       </article>
@@ -385,8 +388,8 @@ footer p{margin:4px 0}
       <p class="so"><span aria-hidden="true">🔊</span><span>Disposem d'<strong>equip de so propi</strong> per a formats petits, perquè no us hàgiu de preocupar de res, només de gaudir de la música.</span></p>
     </div>
     <div class="tres revela">
-      <a href="nadal/"><span class="ic" aria-hidden="true">✦</span><span><b>El Nadal [manual d'ús]</b><span>Nadales per cantar tots junts, amb humor</span></span><span class="fl" aria-hidden="true">→</span></a>
-      <a href="taverna/"><span class="ic" aria-hidden="true">⚓</span><span><b>La Taverna de la Lola</b><span>Havaneres, boleros i rumbes amb històries de mar</span></span><span class="fl" aria-hidden="true">→</span></a>
+      <a href="nadal/index.html"><span class="ic" aria-hidden="true">✦</span><span><b>El Nadal [manual d'ús]</b><span>Nadales per cantar tots junts, amb humor</span></span><span class="fl" aria-hidden="true">→</span></a>
+      <a href="taverna/index.html"><span class="ic" aria-hidden="true">⚓</span><span><b>La Taverna de la Lola</b><span>Havaneres, boleros i rumbes amb històries de mar</span></span><span class="fl" aria-hidden="true">→</span></a>
       <a href="#altres"><span class="ic" aria-hidden="true">🎭</span><span><b>Altres espectacles</b><span>Sota el mantell estelat i Celler de vida</span></span><span class="fl" aria-hidden="true">→</span></a>
       <a href="#bodes"><span class="ic" aria-hidden="true">💍</span><span><b>Bodes i celebracions</b><span>Cerimònies, aniversaris, empreses i homenatges</span></span><span class="fl" aria-hidden="true">→</span></a>
     </div>
@@ -603,6 +606,8 @@ document.getElementById('form').addEventListener('submit', function(e){
   toast('S\'està obrint el vostre correu…');
 });
 </script>
+
+
 <script>window.goatcounter={path:function(p){return "/duosuay"+p}}</script>
 <script data-goatcounter="https://gobo26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
