@@ -1,0 +1,198 @@
+/* Duo Suay — proposta de portada (10-12-2026)
+   Idea: les dues línies daurades del logotip són les dues veus. */
+:root{
+  --nit:#1c2b3d;      /* blau de nit d'estrena */
+  --nit-2:#25384f;
+  --or:#cf9f58;       /* daurat del logotip */
+  --or-fosc:#9a6c2c;  /* daurat per a text sobre blanc */
+  --tinta:#2a2622;
+  --suau:#5e574f;
+  --paper:#ffffff;
+  --pedra:#f3ede4;    /* pedra clara, com els murs de les fotos */
+  --serif:'Alegreya', Georgia, serif;
+  --sans:'Alegreya Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--tinta);font:400 19px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,3.4vw,2.9rem);letter-spacing:-.01em}
+h3{font-size:1.6rem}
+p{margin:0 0 .8em}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* ---------- botons ---------- */
+.botons{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font:700 1rem/1.2 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn-or{background:var(--or);color:var(--nit)}
+.btn-or:hover{background:#e2b878}
+.btn-linia{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-linia:hover{border-color:var(--or);color:var(--or)}
+.btn-ple{background:var(--c,var(--nit));color:#fff}
+.btn-ple:hover{filter:brightness(1.15)}
+.btn-linia-fosc{border-color:var(--tinta);color:var(--tinta)}
+.btn-linia-fosc:hover{background:var(--tinta);color:#fff}
+.enllac{font-weight:700;color:var(--c,var(--or-fosc));text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* ---------- portada ---------- */
+.portada{position:relative;background:var(--nit);color:#fff;overflow:hidden}
+.menu{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;width:min(1180px,100% - 48px);margin:auto;padding:16px 0}
+.marca{text-decoration:none;font:500 1.05rem var(--serif);color:#d9d1c4}
+.menu ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+.menu ul a{text-decoration:none;font-weight:500;font-size:1.02rem;opacity:.9}
+.menu ul a:hover{color:var(--or);opacity:1}
+.menu .nav-contacte{border:1.5px solid var(--or);color:var(--or);padding:7px 16px;border-radius:999px;opacity:1}
+.menu-boto{display:none}
+
+.portada-cos{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end;width:min(1180px,100% - 48px);margin:auto}
+.portada-text{padding:40px 0 120px}
+.logo-gran{width:min(440px,100%);height:auto;margin:0 0 18px -14px}
+.lema{font:400 clamp(1.35rem,2vw,1.7rem)/1.35 var(--serif);max-width:28ch;margin-bottom:30px;color:#f2ebe0}
+.portada-foto{margin:0;align-self:stretch;position:relative;min-height:520px}
+.portada-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:220px 220px 0 0}
+
+/* les dues veus */
+.veus{position:absolute;left:0;right:0;bottom:6px;width:100%;height:120px;z-index:2;pointer-events:none}
+.veu{fill:none;stroke-linecap:round}
+.veu-1{stroke:var(--or);stroke-width:3}
+.veu-2{stroke:#f2ebe0;stroke-width:1.6;opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+  .portada .veu{stroke-dasharray:1700;stroke-dashoffset:1700;animation:canta 2.6s cubic-bezier(.45,.05,.25,1) .3s forwards}
+  .portada .veu-2{animation-delay:.75s}
+  @keyframes canta{to{stroke-dashoffset:0}}
+}
+
+/* ---------- espectacles ---------- */
+.espectacles{padding:56px 0 64px}
+.cap{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:32px}
+.cap p{max-width:46ch;color:var(--suau);margin:0}
+.obres{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.obra{border-top:6px solid var(--c);background:#fff}
+.obra .temps{font-weight:700;color:var(--c);margin-bottom:6px}
+.obra h3 a{text-decoration:none}
+.obra h3 a:hover{color:var(--c)}
+.obra h3{margin-bottom:10px}
+.obra .fitxa{color:var(--suau);font-size:.95rem}
+.obra-img{display:block;overflow:hidden}
+.obra-img img{width:100%;transition:transform .5s}
+.obra-img:hover img{transform:scale(1.03)}
+.gran{display:grid;grid-template-columns:1fr;background:var(--pedra)}
+.gran .obra-img img{aspect-ratio:1/1;object-fit:cover;object-position:top}
+.gran .obra-text{padding:22px 26px 26px}
+.gran h3{font-size:2rem}
+.petita{display:grid;grid-template-columns:44% 1fr;gap:22px;align-items:start;padding-top:20px;background:transparent}
+.petita .obra-img img{aspect-ratio:4/3;object-fit:cover}
+.petita p{font-size:1rem}
+
+/* ---------- escolteu ---------- */
+.escolta{background:var(--nit);color:#fff;padding:56px 0 60px}
+.escolta-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.escolta h2{margin-bottom:22px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.escolta .peu{margin-top:12px;color:#d9d1c4}
+.directe h3{font-size:1.4rem;margin:14px 0 16px;color:var(--or)}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.video{margin:0}
+.marc{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#000}
+.marc video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;border:0;background:rgba(207,159,88,.95);cursor:pointer;display:grid;place-items:center}
+.play svg{width:26px;fill:var(--nit)}
+.video figcaption{margin-top:6px;font-weight:500}
+.pistes{margin-top:20px;display:grid;gap:8px}
+.pista{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--nit-2);color:#fff;border:0;border-radius:6px;padding:10px 16px 10px 10px;font:inherit;cursor:pointer}
+.pista:hover,.pista.sona{background:#2f4561}
+.pista .bt{width:44px;height:44px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+.pista .bt svg{width:20px;fill:var(--nit)}
+.pista .tx span:not(.barra){color:#c9c0b2}
+.barra{display:block;height:3px;background:rgba(255,255,255,.15);margin-top:6px;border-radius:2px}
+.barra i{display:block;height:100%;width:0;background:var(--or)}
+.dur{color:#c9c0b2;font-size:.95rem}
+
+/* ---------- qui som ---------- */
+.nosaltres{padding:60px 0}
+.nosaltres-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.mosaic{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:520px}
+.mosaic img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:6px}
+.mosaic .m1{grid-row:1/3;border-radius:200px 200px 6px 6px;object-position:60% 50%}
+.mosaic .m2{object-position:50% 20%}
+.mosaic .m3{object-position:50% 70%}
+.nosaltres h2{margin-bottom:18px}
+.gran-p{font:400 1.45rem/1.4 var(--serif);color:var(--tinta)}
+.nosaltres-text p{max-width:56ch}
+
+/* ---------- bodes ---------- */
+.bodes{background:var(--pedra);padding:56px 0 60px}
+.bodes-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px}
+.bodes h2{margin-bottom:12px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:20px 0}
+.passos li{counter-increment:p;position:relative;padding-left:48px;margin-bottom:14px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--nit);color:var(--or);display:grid;place-items:center;font:700 1rem var(--serif)}
+.moments{list-style:none;padding:0;margin:20px 0 24px}
+.moments li{padding:10px 0;border-bottom:1px solid #ddd2c2}
+.repertori{margin:4px 0 24px;background:#fff;border-radius:6px;padding:12px 18px}
+.repertori summary{cursor:pointer;font-weight:700;color:var(--or-fosc)}
+.repertori ul{columns:2;column-gap:28px;padding:0;margin:12px 0 4px;list-style:none;font-size:.98rem}
+.repertori li{break-inside:avoid;margin-bottom:6px}
+.repertori li span{display:block;color:var(--suau);font-size:.9rem}
+
+/* ---------- contacte ---------- */
+.contacte{position:relative;background:var(--nit);color:#fff;padding:60px 0 140px;overflow:hidden}
+.contacte-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.contacte h2{margin-bottom:14px}
+.contacte .gran-p{color:#f2ebe0}
+.directe-llista{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.directe-llista a{display:block;text-decoration:none;font:500 1.45rem var(--serif);color:var(--or)}
+.directe-llista small{display:block;font:500 .9rem var(--sans);color:#c9c0b2}
+.directe-llista a:hover{text-decoration:underline}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-bottom:18px}
+.camp.ample{grid-column:1/-1}
+.camp label{display:block;font-weight:500;margin-bottom:4px;color:#e6dfd3}
+.camp input,.camp select,.camp textarea{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border-radius:6px;border:1.5px solid #3c5270;background:var(--nit-2);color:#fff}
+.camp input:focus,.camp select:focus,.camp textarea:focus{border-color:var(--or);outline:none}
+.camp.error input{border-color:#ff8f7a}
+.avis{margin-top:10px;font-size:.92rem;color:#c9c0b2}
+.veus-peu{bottom:10px;opacity:.9}
+
+.peu-pagina{background:#15202e;color:#b8b0a3;font-size:.95rem;padding:18px 0}
+.peu-pagina .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.peu-pagina p{margin:0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:50}
+.toast.vist{transform:translate(-50%,0)}
+
+/* ---------- mòbil ---------- */
+@media (max-width:900px){
+  body{font-size:18px}
+  .menu-boto{display:block;background:none;border:1.5px solid var(--or);color:var(--or);border-radius:999px;padding:7px 16px;font:700 1rem var(--sans)}
+  .menu ul{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;align-items:flex-start;gap:4px;background:var(--nit-2);padding:14px 18px;border-radius:8px}
+  .menu.obert ul{display:flex}
+  .marca{font-size:.95rem}
+  .portada-cos{grid-template-columns:1fr;gap:0}
+  .portada-text{padding:8px 0 22px;order:2}
+  .portada-foto{order:1;min-height:0;height:52vw;max-height:340px;margin-top:6px}
+  .portada-foto img{border-radius:160px 160px 6px 6px;object-position:50% 22%}
+  .logo-gran{width:230px;margin:0 0 8px -8px}
+  .lema{font-size:1.25rem;margin-bottom:18px}
+  .portada{padding-bottom:70px}
+  .veus{height:70px;bottom:0}
+  .espectacles,.nosaltres,.escolta,.bodes{padding:36px 0}
+  .contacte{padding:36px 0 100px}
+  .cap{flex-direction:column;align-items:start;gap:10px;margin-bottom:20px}
+  /* carrusel d'espectacles */
+  .obres{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-24px;padding:0 24px 10px;scrollbar-width:none}
+  .obres::-webkit-scrollbar{display:none}
+  .obra{flex:0 0 84%;scroll-snap-align:center;background:var(--pedra)}
+  .petita{display:block;padding:0}
+  .petita .obra-img img{aspect-ratio:1/1}
+  .obra-text,.petita .obra-text{padding:16px 18px 20px}
+  .gran h3,.obra h3{font-size:1.5rem}
+  .escolta-grid,.nosaltres-grid,.bodes-grid,.contacte-grid{grid-template-columns:1fr;gap:30px}
+  .mosaic{height:340px}
+  .camps{grid-template-columns:1fr}
+  .repertori ul{columns:1}
+}
