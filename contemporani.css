@@ -18,3 +18,17 @@
 .galeria img{height:auto;object-position:50% 30%}
 /* Al mòbil no hi ha «hover»: el botó del cartell tapava el text; ja hi ha l'enllaç a sota */
 @media(max-width:760px){.poster-open{display:none}}
+
+/* Cartells reals del Nadal i la Taverna (10-12-2026), amb moviment lent i elevació en passar-hi el ratolí */
+.poster-foto{padding:0;background:#161412;justify-content:center}
+.poster-foto:before{z-index:1;border-color:#efd6a359}
+.poster-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;animation:cartell-respira 16s ease-in-out infinite alternate;transition:filter .6s}
+.poster-foto:after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,#0d0b0a8c,transparent 28%);pointer-events:none}
+.poster-foto .poster-open{z-index:2}
+.poster-foto-nadal{aspect-ratio:1000/1238}
+.poster-foto-nadal img{object-position:50% 0;transform-origin:50% 30%}
+.poster-foto-taverna{aspect-ratio:1.25}
+.poster-foto-taverna img{object-position:50% 0;transform-origin:50% 45%}
+.poster-foto:hover img{filter:brightness(1.08) saturate(1.08)}
+@keyframes cartell-respira{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.poster-foto img{animation:none}}
