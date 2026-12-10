@@ -8,3 +8,6 @@ html{scroll-padding-top:95px}body{font-family:var(--sans);background:var(--paper
 @media(max-width:760px){.menu:not(:has(.menu-toggle)) ul{display:flex}}
 /* Contrast i navegació a totes les mides */
 .interior .hero,.interior .hero h1,.interior .hero h1 small,.interior .hero h1 b,.interior .hero h2,.interior .hero .lead,.interior .hero .sub,.interior .hero .titol,.interior .hero .tornada{color:#f4efe6!important}.interior .hero a:not(.btn),.interior .hero .tagline{color:#dfc899!important}.interior .hero .btn{background:#c0a16b;color:#211b16!important}.interior .hero .btn-linia{background:transparent;color:#f4efe6!important}.interior .hero .xips span{background:#f4efe6;color:#282321}.interior .hero .ones{display:none}.menu{display:block!important}
+
+/* Revisió 10-12-2026: textos de la capçalera de la Taverna llegibles sobre el fons fosc */
+.interior .hero .lema{color:#f4efe6!important}.interior .hero .lema2{color:#dfc899!important}.interior .torna{color:#dfc899!important}
