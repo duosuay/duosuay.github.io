@@ -1,3 +1,0 @@
-// Navegació mòbil accessible; contingut disponible també sense JavaScript.
-const menu=document.querySelector('.menu');
-if(menu){const list=menu.querySelector('ul');if(list){list.id='navegacio';const b=document.createElement('button');b.type='button';b.className='menu-toggle';b.textContent='Menú';b.setAttribute('aria-controls','navegacio');b.setAttribute('aria-expanded','false');list.before(b);b.addEventListener('click',()=>{const open=menu.classList.toggle('is-open');b.setAttribute('aria-expanded',String(open));});list.addEventListener('click',()=>{menu.classList.remove('is-open');b.setAttribute('aria-expanded','false');});}}

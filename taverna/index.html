@@ -19,7 +19,7 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Satisfy&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Satisfy&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --mar:#163a5f; --mar2:#24527f; --mar3:#0e2741;
@@ -208,13 +208,17 @@ footer p{margin:4px 0}
   .dossier img{width:52px}
 }
 </style>
-<link rel="stylesheet" href="../teatre.css">
-<script src="../teatre.js" defer></script>
+<link rel="stylesheet" href="../familia.css">
+<style>:root{--f-fons:#163a5f;--f-text:#dbe8f2;--f-or:#d9a24e;--f-veu2:#dbe8f2}body .hero .hero-grid{padding-top:36px;padding-bottom:104px}.hero .veus-hero{bottom:22px}@media(max-width:860px){body .hero .hero-grid{padding-top:30px;padding-bottom:80px}}.hero .veus-hero .veu-2{stroke:#163a5f;opacity:.55}footer.fam-peu{background:#0e2741}</style>
+<script src="../familia.js" defer></script>
 <link rel="canonical" href="https://duosuay.com/taverna/">
 </head>
 <body class="interior">
-
-<a class="torna" href="../">← Duo Suay</a>
+<nav class="fam-menu" aria-label="Menú principal"><div class="fam-in">
+  <a class="fam-marca" href="../"><img src="../img/logo.png" alt="Duo Suay, anar a la portada" width="640" height="330"></a>
+  <button class="fam-boto" type="button" aria-expanded="false" aria-controls="fam-nav">Menú</button>
+  <ul id="fam-nav"><li><a href="../#espectacles" aria-current="page">Espectacles</a></li><li><a href="../#escolteu">Escolteu-nos</a></li><li><a href="../#nosaltres">Qui som</a></li><li><a href="../#bodes">Bodes i celebracions</a></li><li><a class="fam-contacte" href="#contracta">Contacte</a></li></ul>
+</div></nav>
 
 <!-- ============ PORTADA ============ -->
 <header class="hero">
@@ -236,6 +240,7 @@ footer p{margin:4px 0}
       <img class="segell" src="../img/logo-rodo.png" alt="Duo Suay" width="260" height="260">
     </div>
   </div>
+  <svg class="veus veus-hero" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="veu veu-1" d="M-10 92 C 140 40, 260 128, 420 86 S 700 22, 860 70 S 1140 130, 1300 74 S 1420 46, 1450 58"/><path class="veu veu-2" d="M-10 104 C 160 66, 280 132, 440 102 S 720 52, 880 90 S 1150 138, 1310 96 S 1420 74, 1450 82"/></svg>
   <svg class="onada" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 0 300 60 450 30 S750 0 900 30 S1100 55 1200 28 V60 H0z" fill="#dbe8f2"/></svg>
 </header>
 
@@ -409,9 +414,9 @@ footer p{margin:4px 0}
   </div>
 </section>
 
-<footer>
-  <p><a href="../">Duo Suay</a></p>
-  <p>© 2026 DUO SUAY · Tots els drets reservats</p>
+<footer class="fam-peu">
+  <svg class="veus" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="veu veu-1" d="M-10 92 C 140 40, 260 128, 420 86 S 700 22, 860 70 S 1140 130, 1300 74 S 1420 46, 1450 58"/><path class="veu veu-2" d="M-10 104 C 160 66, 280 132, 440 102 S 720 52, 880 90 S 1150 138, 1310 96 S 1420 74, 1450 82"/></svg>
+  <div class="fam-in"><a href="../"><img src="../img/logo.png" alt="Duo Suay, tornar a la portada" width="640" height="330"></a><p>La Taverna de la Lola és un espectacle de la Rosa Sanahuja, l'Eli Muñoz i en Joan Martínez</p><p>© 2026 Duo Suay. Tots els drets reservats.</p></div>
 </footer>
 
 

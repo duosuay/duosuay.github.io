@@ -1,0 +1,47 @@
+/* Duo Suay — el que comparteixen totes les pàgines (10-12-2026)
+   Menú, peu, lletra dels textos, botons i les dues veus del logotip.
+   Cada pàgina defineix els seus colors amb --f-fons, --f-text, --f-or i --f-veu2. */
+:root{--sans:'Alegreya Sans',system-ui,sans-serif;--f-fons:#1c2b3d;--f-text:#e9e2d6;--f-or:#cf9f58;--f-veu2:#f2ebe0}
+body{font-family:var(--sans);font-size:18px;line-height:1.55}
+.btn{font-family:var(--sans);font-weight:700;border-radius:999px}
+:focus-visible{outline:3px solid var(--f-or);outline-offset:3px}
+
+/* ---------- menú comú ---------- */
+.fam-menu{position:relative;z-index:20;background:var(--f-fons);color:var(--f-text);font-family:var(--sans)}
+.fam-menu .fam-in{display:flex;align-items:center;justify-content:space-between;width:min(1180px,100% - 48px);margin:auto;padding:12px 0}
+.fam-marca img{height:44px;width:auto;display:block}
+.fam-menu ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+.fam-menu ul a{text-decoration:none;font-weight:500;font-size:1.02rem;color:var(--f-text)}
+.fam-menu ul a:hover,.fam-menu ul a[aria-current]{color:var(--f-or)}
+.fam-menu .fam-contacte{border:1.5px solid var(--f-or);color:var(--f-or);padding:7px 16px;border-radius:999px}
+.fam-boto{display:none;background:none;border:1.5px solid var(--f-or);color:var(--f-or);border-radius:999px;padding:7px 16px;font:700 1rem var(--sans);cursor:pointer}
+
+/* ---------- les dues veus ---------- */
+.veus{display:block;width:100%;height:110px;pointer-events:none}
+.veus .veu{fill:none;stroke-linecap:round}
+.veus .veu-1{stroke:var(--f-or);stroke-width:3}
+.veus .veu-2{stroke:var(--f-veu2);stroke-width:1.6;opacity:.75}
+.veus-hero{position:absolute;left:0;right:0;z-index:3}
+@media (prefers-reduced-motion:no-preference){
+  .veus-hero .veu{stroke-dasharray:1700;stroke-dashoffset:1700;animation:fam-canta 2.6s cubic-bezier(.45,.05,.25,1) .3s forwards}
+  .veus-hero .veu-2{animation-delay:.75s}
+  @keyframes fam-canta{to{stroke-dashoffset:0}}
+}
+
+/* ---------- peu comú ---------- */
+footer.fam-peu{background:var(--f-fons);color:var(--f-text);padding:0 0 22px;text-align:left;font:400 .98rem/1.5 var(--sans)}
+.fam-peu .veus{height:80px;margin-bottom:10px}
+.fam-peu .fam-in{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;width:min(1180px,100% - 48px);margin:auto}
+.fam-peu p{margin:0}
+.fam-peu a{color:var(--f-or)}
+.fam-peu img{height:40px;width:auto}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .fam-boto{display:block}
+  .fam-menu ul{display:none;position:absolute;top:100%;right:16px;left:16px;flex-direction:column;align-items:flex-start;gap:4px;background:var(--f-fons);padding:14px 18px;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+  .fam-menu.obert ul{display:flex}
+  .fam-marca img{height:38px}
+  .veus{height:70px}
+  .fam-peu .veus{height:56px}
+}

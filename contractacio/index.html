@@ -7,19 +7,19 @@
 
 <meta name="description" content="Sol·licitud d'informació per programar els espectacles musicals del Duo Suay.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0d2a22">
+<meta name="theme-color" content="#1c2b3d">
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --nit:#0d2a22; --grana:#a3162b; --grana2:#7d0f20; --or2:#f3d58c;
-  --paper:#f8f2e4; --tinta:#2a1d14; --tinta2:#6b5848;
-  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --maq:'Special Elite','Courier New',monospace;
+  --nit:#1c2b3d; --grana:#9a6c2c; --grana2:#7d5520; --or2:#cf9f58;
+  --paper:#ffffff; --tinta:#2a1d14; --tinta2:#6b5848;
+  --serif:'Alegreya',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --maq:'Special Elite','Courier New',monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 20% 0%,#1d4a3c 0%,var(--nit) 60%) fixed,var(--nit);color:#fff;font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--nit);color:#fff;font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 main{flex:1;padding:52px 0}
@@ -59,21 +59,25 @@ footer p{margin:4px 0}
 @media (max-width:900px){.grid{grid-template-columns:1fr;gap:34px}main{padding:35px 0}}
 @media (max-width:560px){.wrap{padding:0 16px}.camps{grid-template-columns:1fr}.formulari{padding:26px 18px 22px}.logo img{height:52px}}
 </style>
-<link rel="stylesheet" href="../teatre.css">
-<script src="../teatre.js" defer></script>
+<link rel="stylesheet" href="../familia.css">
+<style>.wrap{max-width:1180px;padding:0 24px}main{padding:48px 0 24px}h1{font-weight:500;font-size:clamp(2rem,3.4vw,2.9rem)}.lead{color:#e9e2d6;font-size:1.2rem}.directe{color:#d9d1c4;font-size:1.05rem}.directe a b{color:var(--or2);font:500 1.35rem var(--serif)}.formulari{border-radius:8px}.formulari::before{content:none}.camp label{font-size:.95rem;color:#4b453f}.camp input,.camp select,.camp textarea{border-radius:6px;border-color:#d8cfc2}.btn{background:var(--or2);color:var(--nit);box-shadow:none}.btn:hover{background:#e2b878}.avis{font-size:.92rem}.pla-b button{border-color:var(--grana);color:var(--grana)}</style>
+<script src="../familia.js" defer></script>
 <link rel="canonical" href="https://duosuay.com/contractacio/">
 </head>
 <body class="interior">
+<nav class="fam-menu" aria-label="Menú principal"><div class="fam-in">
+  <a class="fam-marca" href="../"><img src="../img/logo.png" alt="Duo Suay, anar a la portada" width="640" height="330"></a>
+  <button class="fam-boto" type="button" aria-expanded="false" aria-controls="fam-nav">Menú</button>
+  <ul id="fam-nav"><li><a href="../#espectacles">Espectacles</a></li><li><a href="../#escolteu">Escolteu-nos</a></li><li><a href="../#nosaltres">Qui som</a></li><li><a href="../#bodes">Bodes i celebracions</a></li><li><a class="fam-contacte" href="#form">Contacte</a></li></ul>
+</div></nav>
 <main>
   <div class="wrap grid">
     <div>
-      <a class="logo" href="../"><img src="../img/logo.png" alt="Duo Suay" width="640" height="330"></a>
-      <p class="etiqueta">Contractació</p>
-      <h1>Programeu el nostre espectacle musical dramatitzat, <em>apte per a tots els públics</em></h1>
+      <h1>Programeu un dels nostres espectacles</h1>
       <p class="lead">Ajuntaments, biblioteques, entitats, escoles i empreses: expliqueu-nos què teniu pensat i us enviarem la proposta amb dates i condicions.</p>
       <ul class="directe">
-        <li>Telèfon (Eli): <a href="tel:+34666607600"><b>666 607 600</b></a></li>
-        <li>Correu: <a href="mailto:duosuay@gmail.com"><b>duosuay@gmail.com</b></a></li>
+        <li>Telèfon (Eli)<br><a href="tel:+34666607600"><b>666 607 600</b></a></li>
+        <li>Correu<br><a href="mailto:duosuay@gmail.com"><b>duosuay@gmail.com</b></a></li>
       </ul>
     </div>
     <form class="formulari" id="form" novalidate>
@@ -105,9 +109,9 @@ footer p{margin:4px 0}
   </div>
 </main>
 
-<footer>
-  <p><a href="../">Duo Suay</a> · Rosa Sanahuja i Eli Muñoz</p>
-  <p>© 2026 DUO SUAY · Tots els drets reservats</p>
+<footer class="fam-peu">
+  <svg class="veus" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="veu veu-1" d="M-10 92 C 140 40, 260 128, 420 86 S 700 22, 860 70 S 1140 130, 1300 74 S 1420 46, 1450 58"/><path class="veu veu-2" d="M-10 104 C 160 66, 280 132, 440 102 S 720 52, 880 90 S 1150 138, 1310 96 S 1420 74, 1450 82"/></svg>
+  <div class="fam-in"><a href="../"><img src="../img/logo.png" alt="Duo Suay, tornar a la portada" width="640" height="330"></a><p>Rosa Sanahuja i Eli Muñoz · Tarragona</p><p>© 2026 Duo Suay. Tots els drets reservats.</p></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
